@@ -1,14 +1,12 @@
 ---
-import { talks, recordingUrl } from "../data/talks";
+import { talks, recordingUrl, formatTimestamp } from "../data/talks";
 ---
 
 <section class="talk-archive" id="talks" aria-labelledby="talks-heading">
   <h2 id="talks-heading">hear the tell.</h2>
   <p class="archive-intro">
-    BENTO 🍱 brought together {talks.length} speakers at Purdue on April 11, 2026. Explore the
-    talks from the event brochure and
-    <a href={recordingUrl}>watch the full recording</a>. Individual timestamps
-    and further reading are linked where available.
+    BENTO 🍱 brought together {talks.length} speakers at Purdue on April 11, 2026. Pick a talk to jump straight to it or
+    <a href={recordingUrl}>watch the full recording</a> from the beginning.
   </p>
   <div class="talk-grid">
     {
@@ -20,13 +18,14 @@ import { talks, recordingUrl } from "../data/talks";
           </h3>
           <p>{talk.summary}</p>
           <ul>
-            {talk.start !== undefined && (
-              <li>
-                <a href={`${recordingUrl}&t=${talk.start}s`}>
-                  Watch at {talk.timestamp} ↗
-                </a>
-              </li>
-            )}
+            <li>
+              <a
+                href={`${recordingUrl}&t=${talk.start}s`}
+                aria-label={`Watch ${talk.speaker} at ${formatTimestamp(talk.start)}`}
+              >
+                Watch at {formatTimestamp(talk.start)} ↗
+              </a>
+            </li>
             {talk.links.map((link) => (
               <li>
                 <a href={link.href}>{link.label} ↗</a>
