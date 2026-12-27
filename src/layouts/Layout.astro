@@ -1,5 +1,39 @@
 ---
+import logo from '../assets/blobs/logo.webp';
+import { talks } from '../data/talks';
 
+interface Props {
+  archive?: boolean;
+}
+const { archive = false } = Astro.props;
+const canonical = 'https://bento.purduehackers.com/';
+const image = new URL(logo.src, canonical);
+const title = 'BENTO 🍱 | Lightning talks at Purdue by Purdue Hackers';
+const description = 'Jump to any of 15 lightning talks on computer vision, DJing, autonomous drones and more from Purdue Hackers’ BENTO on April 11, 2026.';
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  publisher: {
+    "@type": "Organization",
+    "@id": "https://www.purduehackers.com/#organization",
+    name: "Purdue Hackers",
+    url: "https://www.purduehackers.com/",
+  },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: talks.length,
+    itemListElement: talks.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.title,
+      description: entry.summary,
+      url: new URL(`#${entry.id}`, canonical).href,
+    })),
+  },
+};
 ---
 
 <!doctype html>
@@ -9,7 +43,21 @@
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>bento</title>
+    <title>{archive ? title : 'BENTO 🍱 | Purdue Hackers'}</title>
+    {archive ? (
+      <>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:alt" content="BENTO" />
+        <meta name="twitter:card" content="summary" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(collection).replace(/</g, '\\u003c')} />
+      </>
+    ) : <meta name="robots" content="noindex, follow" />}
     <link
       rel="preload"
       href="/PixelHackers.woff2"
@@ -26,11 +74,12 @@
     />
   </head>
   <body>
-    <slot />
+    <main><slot /></main>
   </body>
 </html>
 
 <style>
+  main { width: 100%; }
   html,
   body {
     position: relative;
