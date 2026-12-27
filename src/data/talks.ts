@@ -45,7 +45,7 @@ export const talks: Talk[] = [
     links: [
       {
         label: "Exhibited at spill",
-        href: "https://spill.purduehackers.com/#lasertag",
+        href: "https://spill.purduehackers.com/#brochure-grid",
       },
     ],
   },
